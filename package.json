@@ -1,0 +1,26 @@
+{
+  "name": "ai-pdf-search-engine",
+  "version": "0.0.1",
+  "description": "An AI search engine over a PDF document that allows us to retrieve passages in the PDF that are similar to an input query.",
+  "main": "script.js",
+  "author": "Pratik Sahu",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "cli": "node script.js",
+    "serve": "python -m http.server 8000",
+    "serve-node": "npx serve .",
+    "serve-php": "php -S localhost:8000"
+  },
+  "dependencies": {
+    "@langchain/community": "^0.3.49",
+    "@langchain/core": "^0.3.66",
+    "@langchain/ollama": "^0.2.3",
+    "@langchain/textsplitters": "^0.1.0",
+    "langchain": "^0.3.30",
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}

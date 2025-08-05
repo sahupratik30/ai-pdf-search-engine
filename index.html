@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI PDF Search Engine</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="header-content">
+          <h1><i class="fas fa-search"></i> AI PDF Search Engine</h1>
+          <p>Upload a PDF and ask questions using Ollama embeddings (Client-Side)</p>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- Upload Section -->
+        <section class="upload-section" id="uploadSection">
+          <div class="upload-card">
+            <div class="upload-area" id="uploadArea">
+              <i class="fas fa-cloud-upload-alt upload-icon"></i>
+              <h3>Upload Your PDF</h3>
+              <p>Drag and drop your PDF file here or click to browse</p>
+              <input type="file" id="pdfFile" accept=".pdf" hidden />
+              <button class="upload-btn" id="uploadBtn">
+                <i class="fas fa-file-pdf"></i> Choose PDF File
+              </button>
+            </div>
+            <div
+              class="upload-progress"
+              id="uploadProgress"
+              style="display: none"
+            >
+              <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <p id="progressText">Processing PDF...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Search Section -->
+        <section
+          class="search-section"
+          id="searchSection"
+          style="display: none"
+        >
+          <div class="search-card">
+            <div class="pdf-info" id="pdfInfo">
+              <i class="fas fa-file-pdf pdf-icon"></i>
+              <div class="pdf-details">
+                <h4 id="pdfName">Document loaded</h4>
+                <p id="pdfStats">Ready for questions</p>
+              </div>
+              <button class="change-pdf-btn" id="changePdfBtn">
+                <i class="fas fa-exchange-alt"></i> Change PDF
+              </button>
+            </div>
+
+            <div class="search-input-container">
+              <div class="search-input-wrapper">
+                <i class="fas fa-question-circle search-icon"></i>
+                <textarea
+                  id="questionInput"
+                  placeholder="Ask a question about your PDF..."
+                  rows="3"
+                ></textarea>
+                <button class="search-btn" id="searchBtn">
+                  <i class="fas fa-search"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="examples">
+              <h5>Try these example questions:</h5>
+              <div class="example-questions">
+                <button
+                  class="example-btn"
+                  data-question="What is the main topic of this document?"
+                >
+                  What is the main topic?
+                </button>
+                <button
+                  class="example-btn"
+                  data-question="Can you summarize the key points?"
+                >
+                  Summarize key points
+                </button>
+                <button
+                  class="example-btn"
+                  data-question="What are the important dates mentioned?"
+                >
+                  Important dates
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Results Section -->
+        <section
+          class="results-section"
+          id="resultsSection"
+          style="display: none"
+        >
+          <div class="results-card">
+            <div class="results-header">
+              <h3><i class="fas fa-lightbulb"></i> Answer</h3>
+              <div
+                class="loading-spinner"
+                id="loadingSpinner"
+                style="display: none"
+              >
+                <i class="fas fa-spinner fa-spin"></i>
+              </div>
+            </div>
+            <div class="answer-content" id="answerContent">
+              <!-- Answer will be displayed here -->
+            </div>
+            <div
+              class="sources-section"
+              id="sourcesSection"
+              style="display: none"
+            >
+              <h4><i class="fas fa-book-open"></i> Relevant Passages</h4>
+              <div class="sources-list" id="sourcesList">
+                <!-- Source passages will be displayed here -->
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Built with <i class="fas fa-heart" style="color: #e74c3c;"></i> using Ollama + PDF.js (Client-Side)</p>
+      </footer>
+    </div>
+
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    
+    <!-- Main application script -->
+    <script src="app.js"></script>
+  </body>
+</html>
